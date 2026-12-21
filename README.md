@@ -3,7 +3,7 @@
 Posts one automatic LLM review on each big pull request, using your own OpenAI key.
 
 - **Runs once** per pull request, when it has more than 300 changed lines. Smaller ones, drafts, lockfiles and snapshots are skipped.
-- **Posts one comment** with at most 5 problems: weak tests, misplaced or copied code, security mistakes and serious bugs.
+- **Comments on the lines** with at most 5 problems: weak tests, misplaced or copied code, security mistakes and serious bugs. One summary comment links to them.
 - **Advice only.** Findings never fail the check. A missing key or a failed OpenAI call does.
 
 ## Set it up in a repo
@@ -57,5 +57,5 @@ The 300-line limit is the same for every repo. It is set in [llm-review.yml](.gi
 | "OPENAI_API_KEY secret is not set" | Do step 1 in that repo. |
 | "Model call failed" | Read the OpenAI error printed below it. It is usually a bad key or no credit left. |
 | No comment on a pull request | Open the check's log. It says if the pull request was too small or already reviewed. |
-| You want a second review | Delete the review comment, then re-run the job. |
+| You want a second review | Delete the "LLM review" summary comment, then re-run all jobs. |
 | It fails on a pull request from a fork | Expected. GitHub doesn't share your key with forks. |
