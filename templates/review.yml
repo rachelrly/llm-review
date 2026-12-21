@@ -1,0 +1,26 @@
+# Add to every project whose big PRs should get an LLM review.
+
+name: LLM review
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+
+# A push waits for a review in progress, then sees its comment and stops. Cancelling would pay twice.
+concurrency:
+  group: llm-review-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  review:
+    # CHANGE: remove this line to also review draft PRs.
+    if: github.event.pull_request.draft == false
+    # Shared workflow in rachelrly/llm-review.
+    uses: rachelrly/llm-review/.github/workflows/llm-review.yml@main
+    # Each repo needs its own OPENAI_API_KEY secret.
+    secrets:
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
